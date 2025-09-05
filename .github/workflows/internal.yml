@@ -1,0 +1,37 @@
+name: CI for Internal Developers
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      # 其他需要触发CI的分支
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  build-internal:
+    runs-on: ubuntu-latest
+    if: |
+      (github.event_name == 'push') || 
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          # For pull requests, check out the PR's head commit
+          ref: ${{ github.event.pull_request.head.sha || github.ref }}
+
+      - name: Build Image 1 (Internal)
+        run: |
+          echo "Running first image build process for internal developer..."
+          # 在这里添加第一个镜像的构建命令
+          # 例如：docker build -f Dockerfile.one -t my-image-one:${{ github.sha }} .
+
+      - name: Build Image 2 (Internal)
+        run: |
+          echo "Running second image build process for internal developer..."
+          # 在这里添加第二个镜像的构建命令
+          # 例如：docker build -f Dockerfile.two -t my-image-two:${{ github.sha }} .
+
+      # 您还可以添加其他步骤，例如测试、部署等

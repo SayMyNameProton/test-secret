@@ -1,0 +1,21 @@
+name: CI for External Contributors
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  build-external:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Build Image (External)
+        run: |
+          echo "Building image for external contributor..."
+          # 在这里添加为外部开发者准备的镜像构建命令
+          # 例如：docker build -t my-image-external:pr-${{ github.event.pull_request.number }} .
